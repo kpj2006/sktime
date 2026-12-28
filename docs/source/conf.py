@@ -56,10 +56,16 @@ extensions = [
     "sphinx_design",
     "sphinx_issues",
     "sphinx.ext.doctest",
+    "sphinx_llm.txt",  # llms.txt index and markdown copies of pages, for LLMs
 ]
 
 # Recommended by sphinx_design when using the MyST Parser
 myst_enable_extensions = ["colon_fence"]
+
+# sphinx-llm: numpydoc parameter types, citations and abbreviations have no
+# Markdown equivalent. Their text is kept in the Markdown pages, so only the
+# warnings, about a thousand per build, are suppressed.
+llms_txt_suppress_unknown_node_warnings = ["classifier", "citation", "abbreviation"]
 
 # Notebook thumbnails
 
